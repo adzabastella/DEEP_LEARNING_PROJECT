@@ -1,0 +1,2 @@
+42
+# class_name: nabo

@@ -1,0 +1,423 @@
+{
+  "generated_at_utc": "2026-09-21T19:23:28.591317Z",
+  "random_seed": 42,
+  "per_class_target": 268,
+  "per_class_target_description": "268 images/class, 15008 total",
+  "split_ratios": {
+    "train": 0.7,
+    "valid": 0.2,
+    "test": 0.1
+  },
+  "dry_run_sample_per_class": null,
+  "source_dataset_ref": "shamimhasan8/fruits-dataset",
+  "discovered_class_root": "/kaggle/input/datasets/shamimhasan8/fruits-dataset/Fruits Dataset",
+  "structural_reference_dataset": "BengalDeltaFish (Mendeley, DOI 10.17632/ywfx54ktvn.3)",
+  "num_classes": 56,
+  "class_names_in_id_order": [
+    "abacate",
+    "abacaxi",
+    "abobora",
+    "abobrinha",
+    "acai",
+    "acerola",
+    "ameixa",
+    "amora",
+    "ata",
+    "azeitona",
+    "banana",
+    "batata",
+    "batata_doce",
+    "berinjela",
+    "beterraba",
+    "brocolis",
+    "caju",
+    "caqui",
+    "carambola",
+    "cebola",
+    "cenoura",
+    "cereja",
+    "couve-flor",
+    "cupuacu",
+    "damasco",
+    "ervilha",
+    "figo",
+    "goiaba",
+    "jabuticaba",
+    "kiwi",
+    "laranja",
+    "lichia",
+    "lima",
+    "limao",
+    "maca",
+    "mamao",
+    "manga",
+    "maracuja",
+    "melancia",
+    "melao",
+    "milho",
+    "morango",
+    "nabo",
+    "nectarina",
+    "pepino",
+    "pera",
+    "pessego",
+    "pimenta",
+    "pimentao",
+    "pitaya",
+    "repolho",
+    "roma",
+    "tamara",
+    "tangerina",
+    "tomate",
+    "uva"
+  ],
+  "total_valid_images_found": 129643,
+  "total_skipped_files": 12,
+  "per_class_valid_counts": {
+    "abacate": 2396,
+    "abacaxi": 2349,
+    "abobora": 1861,
+    "abobrinha": 1009,
+    "acai": 1107,
+    "acerola": 1243,
+    "ameixa": 4239,
+    "amora": 1785,
+    "ata": 1074,
+    "azeitona": 1032,
+    "banana": 3452,
+    "batata": 3204,
+    "batata_doce": 600,
+    "berinjela": 3036,
+    "beterraba": 600,
+    "brocolis": 1400,
+    "caju": 1024,
+    "caqui": 2258,
+    "carambola": 1663,
+    "cebola": 1784,
+    "cenoura": 1400,
+    "cereja": 5595,
+    "couve-flor": 2336,
+    "cupuacu": 1021,
+    "damasco": 1782,
+    "ervilha": 1405,
+    "figo": 936,
+    "goiaba": 1680,
+    "jabuticaba": 1020,
+    "kiwi": 1647,
+    "laranja": 1460,
+    "lichia": 1664,
+    "lima": 656,
+    "limao": 3333,
+    "maca": 9564,
+    "mamao": 3055,
+    "manga": 2152,
+    "maracuja": 1684,
+    "melancia": 1627,
+    "melao": 1641,
+    "milho": 1613,
+    "morango": 2638,
+    "nabo": 1400,
+    "nectarina": 1552,
+    "pepino": 2056,
+    "pera": 7494,
+    "pessego": 2194,
+    "pimenta": 1012,
+    "pimentao": 5676,
+    "pitaya": 656,
+    "repolho": 1400,
+    "roma": 1669,
+    "tamara": 656,
+    "tangerina": 1401,
+    "tomate": 8542,
+    "uva": 6910
+  },
+  "per_class_split_counts": {
+    "abacate": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "abacaxi": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "abobora": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "abobrinha": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "acai": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "acerola": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "ameixa": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "amora": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "ata": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "azeitona": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "banana": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "batata": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "batata_doce": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "berinjela": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "beterraba": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "brocolis": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "caju": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "caqui": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "carambola": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "cebola": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "cenoura": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "cereja": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "couve-flor": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "cupuacu": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "damasco": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "ervilha": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "figo": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "goiaba": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "jabuticaba": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "kiwi": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "laranja": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "lichia": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "lima": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "limao": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "maca": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "mamao": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "manga": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "maracuja": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "melancia": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "melao": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "milho": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "morango": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "nabo": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "nectarina": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "pepino": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "pera": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "pessego": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "pimenta": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "pimentao": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "pitaya": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "repolho": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "roma": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "tamara": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "tangerina": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "tomate": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    },
+    "uva": {
+      "train": 187,
+      "valid": 54,
+      "test": 27
+    }
+  },
+  "totals": {
+    "train": 10472,
+    "valid": 3024,
+    "test": 1512,
+    "all": 15008
+  },
+  "label_semantics": "classification_only_no_bounding_boxes"
+}
