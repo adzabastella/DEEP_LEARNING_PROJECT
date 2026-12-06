@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import re
 import html
@@ -23,7 +22,7 @@ from config.config import (
     STOCK_MODEL_FILENAME
 )
 
-from image_classification.model import FruitCNN
+from image_classification.model import FruitMobileNetV3Small
 from image_classification.preprocessing import get_transforms
 
 from stock_prediction.preprocessing import (
@@ -34,15 +33,20 @@ from stock_prediction.evaluate import load_best_model
 from stock_prediction.predict import forecast_with_dates
 
 
+# ============================================================
 # 1. CONFIGURATION
+# ============================================================
 
 PROJECT_DIR = Path(__file__).resolve().parent
 
-IMAGE_MODEL_PATH = ARTIFACTS_DIR / "best_fruit_cnn_letterbox.pth"
-STOCK_MODEL_PATH = ARTIFACTS_DIR / STOCK_MODEL_FILENAME
+IMAGE_MODEL_PATH = ARTIFACTS_DIR / "best_fruit_mobilenet_v3_small.pth"
 
-def navigate_to(page):
-    st.session_state["navigation"] = page
+IMAGE_CALIBRATION_PATH = (
+    ARTIFACTS_DIR
+    / "mobilenet_calibration"
+    / "temperature_scaling.pth"
+)
+STOCK_MODEL_PATH = ARTIFACTS_DIR / STOCK_MODEL_FILENAME
 
 st.set_page_config(
     page_title="Deep Learning Studio",
@@ -51,10 +55,10 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-if "navigation" not in st.session_state:
-    st.session_state["navigation"] = "Accueil"
 
+# ============================================================
 # 2. STYLE CSS
+# ============================================================
 
 st.markdown("""
 <style>
@@ -253,8 +257,9 @@ html, body, [class*="css"] {
 """, unsafe_allow_html=True)
 
 
-
+# ============================================================
 # 3. FONCTIONS D'AFFICHAGE
+# ============================================================
 
 def render_html(content):
     st.markdown(content, unsafe_allow_html=True)
@@ -285,8 +290,9 @@ def display_metric(label, value, note):
     """)
 
 
-
+# ============================================================
 # 4. RÉCUPÉRATION DES CLASSES DU DATASET
+# ============================================================
 
 def load_class_names():
     """
@@ -379,19 +385,31 @@ def load_class_names():
     ]
 
 
+# ============================================================
 # 5. CHARGEMENT DU MODÈLE CNN
+# ============================================================
+
 
 @st.cache_resource
 def load_image_model():
 
     if not IMAGE_MODEL_PATH.exists():
         raise FileNotFoundError(
-            f"Modèle de classification introuvable : {IMAGE_MODEL_PATH}"
+            f"Modèle MobileNetV3-Small introuvable : {IMAGE_MODEL_PATH}"
+        )
+
+    if not IMAGE_CALIBRATION_PATH.exists():
+        raise FileNotFoundError(
+            f"Fichier de calibration introuvable : {IMAGE_CALIBRATION_PATH}"
         )
 
     class_names = load_class_names()
 
-    model = FruitCNN(num_classes=NUM_CLASSES)
+    # Chargement du modèle MobileNetV3-Small
+    model = FruitMobileNetV3Small(
+        num_classes=NUM_CLASSES,
+        pretrained=False
+    )
 
     checkpoint = torch.load(
         IMAGE_MODEL_PATH,
@@ -399,36 +417,41 @@ def load_image_model():
         weights_only=True
     )
 
-    if "model_state_dict" in checkpoint:
-        state_dict = checkpoint["model_state_dict"]
+    state_dict = checkpoint["model_state_dict"]
 
-    elif "state_dict" in checkpoint:
-        state_dict = checkpoint["state_dict"]
-
-    else:
-        state_dict = checkpoint
-
-    cleaned_state_dict = {}
-
-    for key, value in state_dict.items():
-
-        if key.startswith("module."):
-            key = key.replace("module.", "", 1)
-
-        cleaned_state_dict[key] = value
-
-    model.load_state_dict(cleaned_state_dict)
+    model.load_state_dict(state_dict)
 
     model.to(DEVICE)
     model.eval()
 
-    return model, class_names
+    # Chargement de la température optimisée
+    calibration = torch.load(
+        IMAGE_CALIBRATION_PATH,
+        map_location="cpu",
+        weights_only=True
+    )
+
+    temperature = float(calibration["temperature"])
+
+    # Vérification de la cohérence du fichier de calibration
+    if calibration["num_classes"] != NUM_CLASSES:
+        raise ValueError(
+            "Le nombre de classes du fichier de calibration "
+            "ne correspond pas à celui du modèle."
+        )
+
+    if temperature <= 0:
+        raise ValueError("La température doit être strictement positive.")
+
+    return model, class_names, temperature
 
 
-
+# ============================================================
 # 6. PRÉDICTION D'IMAGE
+# ============================================================
 
-def predict_image(image, model, class_names):
+
+def predict_image(image, model, class_names, temperature):
 
     transform = get_transforms("test")
 
@@ -440,7 +463,11 @@ def predict_image(image, model, class_names):
 
         outputs = model(image_tensor)
 
-        probabilities = F.softmax(outputs, dim=1)
+        # Application du Temperature Scaling
+        probabilities = F.softmax(
+            outputs / temperature,
+            dim=1
+        )
 
     top_probabilities, top_indices = torch.topk(
         probabilities,
@@ -464,7 +491,9 @@ def predict_image(image, model, class_names):
 
 
 
+# ============================================================
 # 7. CHARGEMENT DU MODÈLE BOURSIER
+# ============================================================
 
 @st.cache_resource
 def load_stock_model():
@@ -481,8 +510,9 @@ def load_stock_model():
     return load_best_model()
 
 
-
+# ============================================================
 # 8. CHARGEMENT DES DONNÉES BOURSIÈRES
+# ============================================================
 
 @st.cache_data(ttl=3600)
 def get_stock_data():
@@ -526,8 +556,14 @@ def load_uploaded_stock_data(uploaded_file):
     return prices.sort_index()
 
 
-
+# ============================================================
 # 9. BARRE LATÉRALE
+# ============================================================
+
+def navigate_to(page_name):
+    """Callback exécuté AVANT le rerun, donc avant l'instanciation du radio."""
+    st.session_state["navigation"] = page_name
+
 
 with st.sidebar:
 
@@ -569,7 +605,9 @@ with st.sidebar:
     st.caption("Python • PyTorch • Streamlit")
 
 
+# ============================================================
 # 10. PAGE ACCUEIL
+# ============================================================
 
 if page == "Accueil":
 
@@ -605,12 +643,13 @@ if page == "Accueil":
         </div>
         """)
 
-        if st.button(
+        st.button(
             "Accéder à la classification",
             key="home_classification",
-            use_container_width=True
-        ):
-            st.rerun()
+            use_container_width=True,
+            on_click=navigate_to,
+            args=("Classification d'images",)
+        )
 
     with col2:
 
@@ -628,13 +667,13 @@ if page == "Accueil":
         </div>
         """)
 
-        if st.button(
+        st.button(
             "Accéder à la prévision boursière",
             key="home_stock",
-            use_container_width=True
-        ):
-            st.session_state["navigation"] = "Prévision boursière"
-            st.rerun()
+            use_container_width=True,
+            on_click=navigate_to,
+            args=("Prévision boursière",)
+        )
 
     st.markdown("---")
 
@@ -657,8 +696,9 @@ if page == "Accueil":
         display_metric("Applications", "2", "Vision et séries temporelles")
 
 
-
+# ============================================================
 # 11. PAGE CLASSIFICATION D'IMAGES
+# ============================================================
 
 elif page == "Classification d'images":
 
@@ -674,7 +714,7 @@ elif page == "Classification d'images":
 
     try:
 
-        model, class_names = load_image_model()
+        model, class_names, temperature = load_image_model()
 
         col1, col2, col3 = st.columns(3)
 
@@ -736,9 +776,10 @@ elif page == "Classification d'images":
                     with st.spinner("Analyse de l'image en cours..."):
 
                         predictions = predict_image(
-                            image,
-                            model,
-                            class_names
+                        image,
+                        model,
+                        class_names,
+                        temperature
                         )
 
                     st.session_state["predictions"] = predictions
@@ -821,8 +862,9 @@ elif page == "Classification d'images":
         )
 
 
-
+# ============================================================
 # 12. PAGE PRÉVISION BOURSIÈRE
+# ============================================================
 
 elif page == "Prévision boursière":
 
@@ -1147,11 +1189,13 @@ elif page == "Prévision boursière":
         )
 
 
+# ============================================================
 # 13. PIED DE PAGE
+# ============================================================
 
 render_html("""
 <div class="footer">
-    Deep Learning 
+    Deep Learning Studio · Projet académique
     <br>
     Classification d'images et prévision de séries temporelles
 </div>
