@@ -41,14 +41,18 @@ PROJECT_DIR = Path(__file__).resolve().parent
 IMAGE_MODEL_PATH = ARTIFACTS_DIR / "best_fruit_cnn_letterbox.pth"
 STOCK_MODEL_PATH = ARTIFACTS_DIR / STOCK_MODEL_FILENAME
 
+def navigate_to(page):
+    st.session_state["navigation"] = page
+
 st.set_page_config(
     page_title="Deep Learning Studio",
     page_icon="🧠",
     layout="wide",
     initial_sidebar_state="expanded"
 )
-def navigate_to(page):
-    st.session_state["navigation"] = page
+
+if "navigation" not in st.session_state:
+    st.session_state["navigation"] = "Accueil"
 
 # 2. STYLE CSS
 
