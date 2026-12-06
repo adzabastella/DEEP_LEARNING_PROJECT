@@ -249,9 +249,8 @@ html, body, [class*="css"] {
 """, unsafe_allow_html=True)
 
 
-# ============================================================
+
 # 3. FONCTIONS D'AFFICHAGE
-# ============================================================
 
 def render_html(content):
     st.markdown(content, unsafe_allow_html=True)
@@ -607,7 +606,6 @@ if page == "Accueil":
             key="home_classification",
             use_container_width=True
         ):
-            st.session_state["navigation"] = "Classification d'images"
             st.rerun()
 
     with col2:
