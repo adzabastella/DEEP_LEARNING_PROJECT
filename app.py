@@ -34,9 +34,7 @@ from stock_prediction.evaluate import load_best_model
 from stock_prediction.predict import forecast_with_dates
 
 
-# ============================================================
 # 1. CONFIGURATION
-# ============================================================
 
 PROJECT_DIR = Path(__file__).resolve().parent
 
@@ -49,7 +47,8 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
-
+if "navigation" not in st.session_state:
+    st.session_state["navigation"] = "Accueil"
 
 # ============================================================
 # 2. STYLE CSS
