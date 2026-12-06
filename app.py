@@ -32,7 +32,6 @@ from stock_prediction.preprocessing import (
 from stock_prediction.evaluate import load_best_model
 from stock_prediction.predict import forecast_with_dates
 
-=
 # 1. CONFIGURATION
 
 PROJECT_DIR = Path(__file__).resolve().parent
