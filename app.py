@@ -47,8 +47,8 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
-if "navigation" not in st.session_state:
-    st.session_state["navigation"] = "Accueil"
+def navigate_to(page):
+    st.session_state["navigation"] = page
 
 # 2. STYLE CSS
 
