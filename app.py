@@ -32,10 +32,8 @@ from stock_prediction.preprocessing import (
 from stock_prediction.evaluate import load_best_model
 from stock_prediction.predict import forecast_with_dates
 
-
-# ============================================================
+=
 # 1. CONFIGURATION
-# ============================================================
 
 PROJECT_DIR = Path(__file__).resolve().parent
 
@@ -257,9 +255,8 @@ html, body, [class*="css"] {
 """, unsafe_allow_html=True)
 
 
-# ============================================================
+
 # 3. FONCTIONS D'AFFICHAGE
-# ============================================================
 
 def render_html(content):
     st.markdown(content, unsafe_allow_html=True)
@@ -290,9 +287,8 @@ def display_metric(label, value, note):
     """)
 
 
-# ============================================================
+
 # 4. RÉCUPÉRATION DES CLASSES DU DATASET
-# ============================================================
 
 def load_class_names():
     """
@@ -385,9 +381,7 @@ def load_class_names():
     ]
 
 
-# ============================================================
 # 5. CHARGEMENT DU MODÈLE CNN
-# ============================================================
 
 
 @st.cache_resource
@@ -446,9 +440,8 @@ def load_image_model():
     return model, class_names, temperature
 
 
-# ============================================================
+
 # 6. PRÉDICTION D'IMAGE
-# ============================================================
 
 
 def predict_image(image, model, class_names, temperature):
@@ -491,9 +484,7 @@ def predict_image(image, model, class_names, temperature):
 
 
 
-# ============================================================
 # 7. CHARGEMENT DU MODÈLE BOURSIER
-# ============================================================
 
 @st.cache_resource
 def load_stock_model():
@@ -510,9 +501,7 @@ def load_stock_model():
     return load_best_model()
 
 
-# ============================================================
 # 8. CHARGEMENT DES DONNÉES BOURSIÈRES
-# ============================================================
 
 @st.cache_data(ttl=3600)
 def get_stock_data():
@@ -556,9 +545,8 @@ def load_uploaded_stock_data(uploaded_file):
     return prices.sort_index()
 
 
-# ============================================================
+
 # 9. BARRE LATÉRALE
-# ============================================================
 
 def navigate_to(page_name):
     """Callback exécuté AVANT le rerun, donc avant l'instanciation du radio."""
@@ -601,13 +589,10 @@ with st.sidebar:
 
     st.markdown("---")
 
-    st.caption("Projet académique – Deep Learning")
-    st.caption("Python • PyTorch • Streamlit")
+    st.caption("Projet Deep Learning")
 
 
-# ============================================================
 # 10. PAGE ACCUEIL
-# ============================================================
 
 if page == "Accueil":
 
@@ -696,9 +681,7 @@ if page == "Accueil":
         display_metric("Applications", "2", "Vision et séries temporelles")
 
 
-# ============================================================
 # 11. PAGE CLASSIFICATION D'IMAGES
-# ============================================================
 
 elif page == "Classification d'images":
 
@@ -862,9 +845,7 @@ elif page == "Classification d'images":
         )
 
 
-# ============================================================
 # 12. PAGE PRÉVISION BOURSIÈRE
-# ============================================================
 
 elif page == "Prévision boursière":
 
@@ -1189,13 +1170,11 @@ elif page == "Prévision boursière":
         )
 
 
-# ============================================================
 # 13. PIED DE PAGE
-# ============================================================
 
 render_html("""
 <div class="footer">
-    Deep Learning Studio · Projet académique
+    Deep Learning 
     <br>
     Classification d'images et prévision de séries temporelles
 </div>
