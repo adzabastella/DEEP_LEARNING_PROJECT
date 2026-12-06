@@ -50,9 +50,7 @@ st.set_page_config(
 if "navigation" not in st.session_state:
     st.session_state["navigation"] = "Accueil"
 
-# ============================================================
 # 2. STYLE CSS
-# ============================================================
 
 st.markdown("""
 <style>
@@ -284,9 +282,8 @@ def display_metric(label, value, note):
     """)
 
 
-# ============================================================
+
 # 4. RÉCUPÉRATION DES CLASSES DU DATASET
-# ============================================================
 
 def load_class_names():
     """
@@ -379,9 +376,7 @@ def load_class_names():
     ]
 
 
-# ============================================================
 # 5. CHARGEMENT DU MODÈLE CNN
-# ============================================================
 
 @st.cache_resource
 def load_image_model():
@@ -427,9 +422,8 @@ def load_image_model():
     return model, class_names
 
 
-# ============================================================
+
 # 6. PRÉDICTION D'IMAGE
-# ============================================================
 
 def predict_image(image, model, class_names):
 
@@ -466,9 +460,8 @@ def predict_image(image, model, class_names):
     return results
 
 
-# ============================================================
+
 # 7. CHARGEMENT DU MODÈLE BOURSIER
-# ============================================================
 
 @st.cache_resource
 def load_stock_model():
@@ -485,9 +478,8 @@ def load_stock_model():
     return load_best_model()
 
 
-# ============================================================
+
 # 8. CHARGEMENT DES DONNÉES BOURSIÈRES
-# ============================================================
 
 @st.cache_data(ttl=3600)
 def get_stock_data():
@@ -531,9 +523,8 @@ def load_uploaded_stock_data(uploaded_file):
     return prices.sort_index()
 
 
-# ============================================================
+
 # 9. BARRE LATÉRALE
-# ============================================================
 
 with st.sidebar:
 
@@ -575,9 +566,7 @@ with st.sidebar:
     st.caption("Python • PyTorch • Streamlit")
 
 
-# ============================================================
 # 10. PAGE ACCUEIL
-# ============================================================
 
 if page == "Accueil":
 
@@ -666,9 +655,8 @@ if page == "Accueil":
         display_metric("Applications", "2", "Vision et séries temporelles")
 
 
-# ============================================================
+
 # 11. PAGE CLASSIFICATION D'IMAGES
-# ============================================================
 
 elif page == "Classification d'images":
 
@@ -831,9 +819,8 @@ elif page == "Classification d'images":
         )
 
 
-# ============================================================
+
 # 12. PAGE PRÉVISION BOURSIÈRE
-# ============================================================
 
 elif page == "Prévision boursière":
 
@@ -1158,13 +1145,11 @@ elif page == "Prévision boursière":
         )
 
 
-# ============================================================
 # 13. PIED DE PAGE
-# ============================================================
 
 render_html("""
 <div class="footer">
-    Deep Learning Studio · Projet académique
+    Deep Learning 
     <br>
     Classification d'images et prévision de séries temporelles
 </div>
